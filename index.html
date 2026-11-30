@@ -31,7 +31,7 @@
         }
       } catch(e) {}
       
-      // Default GCM v2: Denied until user explicit choice
+      // Default GCM v2: Strict Opt-in (Denied) for EEA/EU countries (GDPR)
       gtag('consent', 'default', {
         'ad_storage': 'denied',
         'ad_user_data': 'denied',
@@ -39,6 +39,18 @@
         'analytics_storage': 'denied',
         'functionality_storage': 'granted',
         'personalization_storage': 'denied',
+        'security_storage': 'granted',
+        'region': ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IS', 'IE', 'IT', 'LV', 'LI', 'LT', 'LU', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'GB', 'CH']
+      });
+
+      // Default GCM v2: Granted for Non-EEA regions (avoids Google Tag Diagnostics 0% consent warning outside EEA)
+      gtag('consent', 'default', {
+        'ad_storage': 'granted',
+        'ad_user_data': 'granted',
+        'ad_personalization': 'granted',
+        'analytics_storage': 'granted',
+        'functionality_storage': 'granted',
+        'personalization_storage': 'granted',
         'security_storage': 'granted'
       });
     })();
