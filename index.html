@@ -390,6 +390,135 @@
         font-size: 1.3rem;
       }
     }
+
+    /* Authentic Monogram Avatars & Google Reviews Badges */
+    .avatar-monogram {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 3px solid var(--bg-card);
+      margin-left: -14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      transition: var(--transition);
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .avatar-monogram:first-child {
+      margin-left: 0;
+    }
+    .avatar-monogram:hover {
+      transform: translateY(-4px) scale(1.15);
+      z-index: 5;
+      border-color: var(--gold-primary);
+    }
+    .mono-gold {
+      background: linear-gradient(135deg, #b8860b 0%, #7a5901 100%);
+    }
+    .mono-emerald {
+      background: linear-gradient(135deg, #059669 0%, #064e3b 100%);
+    }
+    .mono-indigo {
+      background: linear-gradient(135deg, #4338ca 0%, #1e1b4b 100%);
+    }
+    .mono-slate {
+      background: linear-gradient(135deg, #334155 0%, #0f172a 100%);
+    }
+    .google-verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .google-verified-pill i {
+      color: #4285F4;
+      font-size: 0.75rem;
+    }
+    .test-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .test-card-top .test-stars {
+      margin-bottom: 0;
+    }
+    .google-review-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      letter-spacing: 0.2px;
+    }
+    .google-review-tag i {
+      color: #4285F4;
+      font-size: 0.78rem;
+    }
+    .reviewer-avatar-wrap {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+    }
+    .reviewer-monogram {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+      user-select: none;
+    }
+    .reviewer-google-dot {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+    .reviewer-google-dot i {
+      font-size: 0.7rem;
+      background: conic-gradient(from -45deg, #ea4335 110deg, #4285f4 90deg 180deg, #34a853 180deg 270deg, #fbbc05 270deg) 73% 55%/150% 150% no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
   </style>
 </head>
 <body>
@@ -578,11 +707,11 @@
             <div class="badge hero-cert-badge">
               <i class="fa-solid fa-award"></i> 25 Χρόνια Εμπειρίας • Από το 2006 Ενεργά
             </div>
-            <div class="avatar-group">
-              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Ελένη - Κηδεμόνας σκύλου NK9">
-              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80" alt="Γιώργος - Κηδεμόνας σκύλου NK9">
-              <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop&q=80" alt="Μαρία - Κηδεμόνας σκύλου NK9">
-              <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=100&auto=format&fit=crop&q=80" alt="Δημήτρης - Κηδεμόνας σκύλου NK9">
+            <div class="avatar-group" aria-label="Αξιολογήσεις κηδεμόνων σκύλων">
+              <span class="avatar-monogram mono-gold" title="Ελένη Κ. — Επαληθευμένη αξιολόγηση Google">ΕΚ</span>
+              <span class="avatar-monogram mono-emerald" title="Γιώργος Μ. — Επαληθευμένη αξιολόγηση Google">ΓΜ</span>
+              <span class="avatar-monogram mono-indigo" title="Μαρία Σ. — Επαληθευμένη αξιολόγηση Google">ΜΣ</span>
+              <span class="avatar-monogram mono-slate" title="Δημήτρης Π. — Επαληθευμένη αξιολόγηση Google">ΔΠ</span>
             </div>
             <div class="trust-text">
               <div class="trust-stars">
@@ -591,6 +720,7 @@
                 <i class="fa-solid fa-star"></i>
                 <i class="fa-solid fa-star"></i>
                 <i class="fa-solid fa-star"></i>
+                <span class="google-verified-pill"><i class="fa-brands fa-google"></i> Google Reviews</span>
               </div>
               <p>4.9 / 5 Αξιολόγηση <span>(Πάνω από <strong class="counter" data-target="450">450</strong>+ ευτυχισμένοι κηδεμόνες)</span></p>
             </div>
@@ -1306,13 +1436,19 @@
         <!-- Review 1 -->
         <div class="testimonial-card tilt-card reveal-3d" data-tilt data-tilt-max="10">
           <div>
-            <div class="test-stars">★★★★★</div>
+            <div class="test-card-top">
+              <div class="test-stars">★★★★★</div>
+              <span class="google-review-tag"><i class="fa-brands fa-google"></i> Google Review</span>
+            </div>
             <p class="testimonial-text">
               «Ο Μαξ (Γερμανικός Ποιμενικός) τραβούσε τόσο δυνατά στο λουρί που είχα πάθει τενοντίτιδα στον ώμο. Μέσα σε μόλις 3 μαθήματα με τον εκπαιδευτή της NK9 Wise Academy, η βόλτα μας έγινε απόλαυση! Πλέον περπατάει δίπλα μου με χαλαρό λουρί χωρίς κανένα πρόβλημα!»
             </p>
           </div>
           <div class="reviewer-info">
-            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80" alt="Ελένη Κ." class="reviewer-img">
+            <div class="reviewer-avatar-wrap">
+              <div class="reviewer-monogram mono-gold" aria-hidden="true">ΕΚ</div>
+              <span class="reviewer-google-dot" title="Αξιολόγηση Google"><i class="fa-brands fa-google"></i></span>
+            </div>
             <div class="reviewer-meta">
               <strong>Ελένη Καραδήμου</strong>
               <span>Κηδεμόνας Μαξ (Γερμανικός Ποιμενικός)</span>
@@ -1323,13 +1459,19 @@
         <!-- Review 2 -->
         <div class="testimonial-card tilt-card reveal-3d" data-tilt data-tilt-max="10">
           <div>
-            <div class="test-stars">★★★★★</div>
+            <div class="test-card-top">
+              <div class="test-stars">★★★★★</div>
+              <span class="google-review-tag"><i class="fa-brands fa-google"></i> Google Review</span>
+            </div>
             <p class="testimonial-text">
               «Είχαμε φτάσει στα όρια της απελπισίας με το άγχος αποχωρισμού του Ρόκυ. Ούρλιαζε και κατέστρεφε τον καναπέ. Η υπομονή, η μεθοδικότητα και οι συμβουλές του εκπαιδευτή της NK9 μας έσωσαν κυριολεκτικά. Τον συστήνω ανεπιφύλακτα σε όλους!»
             </p>
           </div>
           <div class="reviewer-info">
-            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&auto=format&fit=crop&q=80" alt="Γιώργος Μ." class="reviewer-img">
+            <div class="reviewer-avatar-wrap">
+              <div class="reviewer-monogram mono-emerald" aria-hidden="true">ΓΜ</div>
+              <span class="reviewer-google-dot" title="Αξιολόγηση Google"><i class="fa-brands fa-google"></i></span>
+            </div>
             <div class="reviewer-meta">
               <strong>Γιώργος Μανωλόπουλος</strong>
               <span>Κηδεμόνας Ρόκυ (Ημίαιμο Beagle)</span>
@@ -1340,13 +1482,19 @@
         <!-- Review 3 -->
         <div class="testimonial-card tilt-card reveal-3d" data-tilt data-tilt-max="10">
           <div>
-            <div class="test-stars">★★★★★</div>
+            <div class="test-card-top">
+              <div class="test-stars">★★★★★</div>
+              <span class="google-review-tag"><i class="fa-brands fa-google"></i> Google Review</span>
+            </div>
             <p class="testimonial-text">
               «Πήραμε το πρόγραμμα Puppy Starter για τη Μάγια μας. Μάθαμε πώς να αποφύγουμε τα λάθη που κάναμε στο παρελθόν. Τουαλέτα έξω μέσα σε 2 εβδομάδες και καμία καταστροφή στο σπίτι. Αξίζει κάθε ευρώ!»
             </p>
           </div>
           <div class="reviewer-info">
-            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80" alt="Μαρία Σ." class="reviewer-img">
+            <div class="reviewer-avatar-wrap">
+              <div class="reviewer-monogram mono-indigo" aria-hidden="true">ΜΣ</div>
+              <span class="reviewer-google-dot" title="Αξιολόγηση Google"><i class="fa-brands fa-google"></i></span>
+            </div>
             <div class="reviewer-meta">
               <strong>Μαρία Σταυρίδου</strong>
               <span>Κηδεμόνας Μάγια (Golden Retriever 4 μηνών)</span>
