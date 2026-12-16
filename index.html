@@ -93,10 +93,10 @@
     }
     .video-showcase-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 56px;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 44px;
       align-items: center;
-      max-width: 1080px;
+      max-width: 1180px;
       margin: 0 auto;
     }
     .video-showcase-info,
@@ -159,14 +159,26 @@
       justify-content: center;
       align-items: center;
     }
+    .nk9-videos-duo {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 610px;
+      margin: 0 auto;
+    }
     .nk9-shorts-frame {
       position: relative;
       width: 100%;
-      max-width: 325px;
+      max-width: 300px;
+      margin: 0 auto;
       aspect-ratio: 9 / 16;
-      border-radius: 28px;
+      border-radius: 26px;
       overflow: hidden;
-      background: #050608 url('https://i.ytimg.com/vi/JzIEgljAFNw/hqdefault.jpg') center/cover no-repeat;
+      background-color: #050608;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
       border: 2px solid rgba(212, 175, 55, 0.45);
       box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85), 0 0 40px rgba(212, 175, 55, 0.18);
       user-select: none;
@@ -316,13 +328,13 @@
       margin-right: auto;
       padding-left: 4px;
     }
-    @media (max-width: 900px) {
+    @media (max-width: 1050px) {
       .video-showcase-section {
         padding: 58px 0;
       }
       .video-showcase-grid {
         grid-template-columns: 1fr;
-        gap: 32px;
+        gap: 36px;
         text-align: center;
       }
       .video-showcase-info > p {
@@ -343,12 +355,16 @@
         font-size: 1rem;
         line-height: 1.35;
       }
-      .nk9-shorts-frame {
-        max-width: 300px;
-        margin: 0 auto;
+      .nk9-videos-duo {
+        max-width: 580px;
       }
     }
-    @media (max-width: 576px) {
+    @media (max-width: 600px) {
+      .nk9-videos-duo {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        max-width: 300px;
+      }
       .video-showcase-section {
         padding: 46px 0;
       }
@@ -817,36 +833,64 @@
         </div>
 
         <div class="video-showcase-player-col reveal-3d">
-          <div class="nk9-shorts-frame" id="nk9ShortsFrame" oncontextmenu="return false;">
-            <div class="nk9-shorts-iframe-wrap">
-              <div id="nk9ShortsPlayer"></div>
-            </div>
-
-            <!-- Transparent click-shield prevents clicking YouTube logo/title or navigating away -->
-            <div class="nk9-video-shield" id="nk9VideoShield" title="Αναπαραγωγή / Παύση"></div>
-
-            <div class="nk9-video-top-badge">
-              <span class="nk9-video-brand-pill">
-                <i class="fa-solid fa-paw"></i> NK9 Wise Academy
-              </span>
-            </div>
-
-            <button type="button" class="nk9-play-center-btn" id="nk9CenterPlayBtn" aria-label="Αναπαραγωγή βίντεο">
-              <i class="fa-solid fa-play"></i>
-            </button>
-
-            <div class="nk9-video-controls" id="nk9VideoControls">
-              <div class="nk9-progress-wrap" id="nk9ProgressWrap" title="Μετάβαση">
-                <div class="nk9-progress-fill" id="nk9ProgressFill"></div>
+          <div class="nk9-videos-duo">
+            <!-- Video 1 -->
+            <div class="nk9-shorts-frame" data-video-id="JzIEgljAFNw" style="background-image: url('https://i.ytimg.com/vi/JzIEgljAFNw/hqdefault.jpg');" oncontextmenu="return false;">
+              <div class="nk9-shorts-iframe-wrap">
+                <div id="nk9ShortsPlayer1"></div>
               </div>
-              <div class="nk9-controls-row">
-                <button type="button" class="nk9-ctrl-btn" id="nk9PlayPauseBtn" aria-label="Αναπαραγωγή ή Παύση">
-                  <i class="fa-solid fa-play"></i>
-                </button>
-                <span class="nk9-time-label" id="nk9TimeLabel">0:00</span>
-                <button type="button" class="nk9-ctrl-btn" id="nk9MuteBtn" aria-label="Ήχος / Σίγαση">
-                  <i class="fa-solid fa-volume-high"></i>
-                </button>
+              <div class="nk9-video-shield" title="Αναπαραγωγή / Παύση"></div>
+              <div class="nk9-video-top-badge">
+                <span class="nk9-video-brand-pill">
+                  <i class="fa-solid fa-paw"></i> NK9 Wise Academy
+                </span>
+              </div>
+              <button type="button" class="nk9-play-center-btn" aria-label="Αναπαραγωγή βίντεο">
+                <i class="fa-solid fa-play"></i>
+              </button>
+              <div class="nk9-video-controls">
+                <div class="nk9-progress-wrap" title="Μετάβαση">
+                  <div class="nk9-progress-fill"></div>
+                </div>
+                <div class="nk9-controls-row">
+                  <button type="button" class="nk9-ctrl-btn nk9-play-pause-btn" aria-label="Αναπαραγωγή ή Παύση">
+                    <i class="fa-solid fa-play"></i>
+                  </button>
+                  <span class="nk9-time-label">0:00</span>
+                  <button type="button" class="nk9-ctrl-btn nk9-mute-btn" aria-label="Ήχος / Σίγαση">
+                    <i class="fa-solid fa-volume-high"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Video 2 -->
+            <div class="nk9-shorts-frame" data-video-id="zAkRKfDeOcs" style="background-image: url('https://i.ytimg.com/vi/zAkRKfDeOcs/hqdefault.jpg');" oncontextmenu="return false;">
+              <div class="nk9-shorts-iframe-wrap">
+                <div id="nk9ShortsPlayer2"></div>
+              </div>
+              <div class="nk9-video-shield" title="Αναπαραγωγή / Παύση"></div>
+              <div class="nk9-video-top-badge">
+                <span class="nk9-video-brand-pill">
+                  <i class="fa-solid fa-paw"></i> NK9 Wise Academy
+                </span>
+              </div>
+              <button type="button" class="nk9-play-center-btn" aria-label="Αναπαραγωγή βίντεο">
+                <i class="fa-solid fa-play"></i>
+              </button>
+              <div class="nk9-video-controls">
+                <div class="nk9-progress-wrap" title="Μετάβαση">
+                  <div class="nk9-progress-fill"></div>
+                </div>
+                <div class="nk9-controls-row">
+                  <button type="button" class="nk9-ctrl-btn nk9-play-pause-btn" aria-label="Αναπαραγωγή ή Παύση">
+                    <i class="fa-solid fa-play"></i>
+                  </button>
+                  <span class="nk9-time-label">0:00</span>
+                  <button type="button" class="nk9-ctrl-btn nk9-mute-btn" aria-label="Ήχος / Σίγαση">
+                    <i class="fa-solid fa-volume-high"></i>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -2066,24 +2110,10 @@
   <!-- Embedded YouTube Shorts Controller (No external YouTube click-through) -->
   <script>
     (function () {
-      var VIDEO_ID = 'JzIEgljAFNw';
-      var player = null;
-      var isReady = false;
-      var isPlaying = false;
-      var isMuted = false;
-      var progressTimer = null;
+      var frames = Array.prototype.slice.call(document.querySelectorAll('.nk9-shorts-frame[data-video-id]'));
+      if (!frames.length) return;
 
-      var frameEl = document.getElementById('nk9ShortsFrame');
-      var shieldEl = document.getElementById('nk9VideoShield');
-      var centerBtn = document.getElementById('nk9CenterPlayBtn');
-      var playPauseBtn = document.getElementById('nk9PlayPauseBtn');
-      var muteBtn = document.getElementById('nk9MuteBtn');
-      var progressWrap = document.getElementById('nk9ProgressWrap');
-      var progressFill = document.getElementById('nk9ProgressFill');
-      var timeLabel = document.getElementById('nk9TimeLabel');
-      var controlsEl = document.getElementById('nk9VideoControls');
-
-      if (!frameEl) return;
+      var instances = [];
 
       function formatTime(sec) {
         sec = Math.max(0, Math.floor(sec || 0));
@@ -2092,138 +2122,179 @@
         return m + ':' + (s < 10 ? '0' : '') + s;
       }
 
-      function updateUIState(playing) {
-        isPlaying = playing;
-        if (playing) {
-          frameEl.classList.add('is-playing');
-          if (playPauseBtn) playPauseBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
-        } else {
-          frameEl.classList.remove('is-playing');
-          if (playPauseBtn) playPauseBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
-        }
-      }
+      function createShortsController(frameEl) {
+        var videoId = frameEl.getAttribute('data-video-id');
+        var mountEl = frameEl.querySelector('.nk9-shorts-iframe-wrap > div');
+        var shieldEl = frameEl.querySelector('.nk9-video-shield');
+        var centerBtn = frameEl.querySelector('.nk9-play-center-btn');
+        var playPauseBtn = frameEl.querySelector('.nk9-play-pause-btn');
+        var muteBtn = frameEl.querySelector('.nk9-mute-btn');
+        var progressWrap = frameEl.querySelector('.nk9-progress-wrap');
+        var progressFill = frameEl.querySelector('.nk9-progress-fill');
+        var timeLabel = frameEl.querySelector('.nk9-time-label');
+        var controlsEl = frameEl.querySelector('.nk9-video-controls');
 
-      function startProgressLoop() {
-        stopProgressLoop();
-        progressTimer = setInterval(function () {
-          if (!player || !isReady || typeof player.getCurrentTime !== 'function') return;
-          var cur = player.getCurrentTime() || 0;
-          var dur = player.getDuration() || 0;
-          if (dur > 0 && progressFill) {
-            progressFill.style.width = Math.min(100, (cur / dur) * 100) + '%';
+        var state = {
+          player: null,
+          isReady: false,
+          isPlaying: false,
+          isMuted: false,
+          progressTimer: null
+        };
+
+        function updateUIState(playing) {
+          state.isPlaying = playing;
+          if (playing) {
+            frameEl.classList.add('is-playing');
+            if (playPauseBtn) playPauseBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+          } else {
+            frameEl.classList.remove('is-playing');
+            if (playPauseBtn) playPauseBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
           }
-          if (timeLabel) {
-            timeLabel.textContent = formatTime(cur) + (dur > 0 ? ' / ' + formatTime(dur) : '');
+        }
+
+        function stopProgressLoop() {
+          if (state.progressTimer) {
+            clearInterval(state.progressTimer);
+            state.progressTimer = null;
           }
-        }, 200);
-      }
-
-      function stopProgressLoop() {
-        if (progressTimer) {
-          clearInterval(progressTimer);
-          progressTimer = null;
         }
-      }
 
-      function togglePlay() {
-        if (!player || !isReady) return;
-        if (isPlaying) {
-          player.pauseVideo();
-        } else {
-          player.playVideo();
+        function startProgressLoop() {
+          stopProgressLoop();
+          state.progressTimer = setInterval(function () {
+            if (!state.player || !state.isReady || typeof state.player.getCurrentTime !== 'function') return;
+            var cur = state.player.getCurrentTime() || 0;
+            var dur = state.player.getDuration() || 0;
+            if (dur > 0 && progressFill) {
+              progressFill.style.width = Math.min(100, (cur / dur) * 100) + '%';
+            }
+            if (timeLabel) {
+              timeLabel.textContent = formatTime(cur) + (dur > 0 ? ' / ' + formatTime(dur) : '');
+            }
+          }, 200);
         }
-      }
 
-      function toggleMute() {
-        if (!player || !isReady) return;
-        if (isMuted) {
-          player.unMute();
-          isMuted = false;
-          if (muteBtn) muteBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
-        } else {
-          player.mute();
-          isMuted = true;
-          if (muteBtn) muteBtn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+        function pauseOtherPlayers() {
+          instances.forEach(function (other) {
+            if (other !== state && other.player && other.isReady && other.isPlaying) {
+              other.player.pauseVideo();
+            }
+          });
         }
-      }
 
-      if (shieldEl) shieldEl.addEventListener('click', togglePlay);
-      if (centerBtn) centerBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        togglePlay();
-      });
-      if (playPauseBtn) playPauseBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        togglePlay();
-      });
-      if (muteBtn) muteBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        toggleMute();
-      });
-      if (controlsEl) controlsEl.addEventListener('click', function (e) {
-        e.stopPropagation();
-      });
-      if (progressWrap) progressWrap.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (!player || !isReady) return;
-        var rect = progressWrap.getBoundingClientRect();
-        var ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        var dur = player.getDuration() || 0;
-        if (dur > 0) {
-          player.seekTo(dur * ratio, true);
+        function togglePlay() {
+          if (!state.player || !state.isReady) return;
+          if (state.isPlaying) {
+            state.player.pauseVideo();
+          } else {
+            pauseOtherPlayers();
+            state.player.playVideo();
+          }
         }
-      });
 
-      function initPlayer() {
-        if (typeof YT === 'undefined' || !YT.Player) return;
-        player = new YT.Player('nk9ShortsPlayer', {
-          host: 'https://www.youtube-nocookie.com',
-          videoId: VIDEO_ID,
-          playerVars: {
-            autoplay: 0,
-            controls: 0,
-            modestbranding: 1,
-            rel: 0,
-            iv_load_policy: 3,
-            fs: 0,
-            disablekb: 1,
-            playsinline: 1,
-            loop: 1,
-            playlist: VIDEO_ID,
-            origin: window.location.origin
-          },
-          events: {
-            onReady: function () {
-              isReady = true;
-              var dur = player.getDuration() || 0;
-              if (timeLabel && dur > 0) {
-                timeLabel.textContent = '0:00 / ' + formatTime(dur);
-              }
+        function toggleMute() {
+          if (!state.player || !state.isReady) return;
+          if (state.isMuted) {
+            state.player.unMute();
+            state.isMuted = false;
+            if (muteBtn) muteBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+          } else {
+            state.player.mute();
+            state.isMuted = true;
+            if (muteBtn) muteBtn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+          }
+        }
+
+        if (shieldEl) shieldEl.addEventListener('click', togglePlay);
+        if (centerBtn) centerBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          togglePlay();
+        });
+        if (playPauseBtn) playPauseBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          togglePlay();
+        });
+        if (muteBtn) muteBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          toggleMute();
+        });
+        if (controlsEl) controlsEl.addEventListener('click', function (e) {
+          e.stopPropagation();
+        });
+        if (progressWrap) progressWrap.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (!state.player || !state.isReady) return;
+          var rect = progressWrap.getBoundingClientRect();
+          var ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          var dur = state.player.getDuration() || 0;
+          if (dur > 0) {
+            state.player.seekTo(dur * ratio, true);
+          }
+        });
+
+        state.init = function () {
+          if (!mountEl || typeof YT === 'undefined' || !YT.Player) return;
+          state.player = new YT.Player(mountEl.id, {
+            host: 'https://www.youtube-nocookie.com',
+            videoId: videoId,
+            playerVars: {
+              autoplay: 0,
+              controls: 0,
+              modestbranding: 1,
+              rel: 0,
+              iv_load_policy: 3,
+              fs: 0,
+              disablekb: 1,
+              playsinline: 1,
+              loop: 1,
+              playlist: videoId,
+              origin: window.location.origin
             },
-            onStateChange: function (event) {
-              if (event.data === YT.PlayerState.PLAYING) {
-                updateUIState(true);
-                startProgressLoop();
-              } else if (event.data === YT.PlayerState.PAUSED) {
-                updateUIState(false);
-                stopProgressLoop();
-              } else if (event.data === YT.PlayerState.ENDED) {
-                updateUIState(false);
-                stopProgressLoop();
-                if (progressFill) progressFill.style.width = '100%';
+            events: {
+              onReady: function () {
+                state.isReady = true;
+                var dur = state.player.getDuration() || 0;
+                if (timeLabel && dur > 0) {
+                  timeLabel.textContent = '0:00 / ' + formatTime(dur);
+                }
+              },
+              onStateChange: function (event) {
+                if (event.data === YT.PlayerState.PLAYING) {
+                  pauseOtherPlayers();
+                  updateUIState(true);
+                  startProgressLoop();
+                } else if (event.data === YT.PlayerState.PAUSED) {
+                  updateUIState(false);
+                  stopProgressLoop();
+                } else if (event.data === YT.PlayerState.ENDED) {
+                  updateUIState(false);
+                  stopProgressLoop();
+                  if (progressFill) progressFill.style.width = '100%';
+                }
               }
             }
-          }
+          });
+        };
+
+        instances.push(state);
+      }
+
+      frames.forEach(createShortsController);
+
+      function initAllPlayers() {
+        instances.forEach(function (inst) {
+          inst.init();
         });
       }
 
       if (typeof YT !== 'undefined' && YT.Player) {
-        initPlayer();
+        initAllPlayers();
       } else {
         var prevReady = window.onYouTubeIframeAPIReady;
         window.onYouTubeIframeAPIReady = function () {
           if (typeof prevReady === 'function') prevReady();
-          initPlayer();
+          initAllPlayers();
         };
         var tag = document.createElement('script');
         tag.src = 'https://www.youtube.com/iframe_api';
